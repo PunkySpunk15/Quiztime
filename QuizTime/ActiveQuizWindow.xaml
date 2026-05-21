@@ -1,0 +1,154 @@
+﻿<Window
+    x:Class="QuizTime.ActiveQuizWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:QuizTime"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="ActiveQuizWindow"
+    Width="800"
+    Height="450"
+    Loaded="WindowLoaded"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="0.934" Color="Black" />
+                        <GradientStop Offset="0.191" Color="#FF303030" />
+                        <GradientStop Offset="0.565" Color="#FF1D1D1D" />
+                        <GradientStop Offset="0.371" Color="#FF232323" />
+                        <GradientStop Color="#FF565656" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#FF2DD2FF" />
+        </Style>
+    </Window.Resources>
+    <Grid Background="#FF190225">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Grid
+            Grid.Row="0"
+            Grid.RowSpan="1"
+            Grid.Column="1"
+            Grid.ColumnSpan="2">
+            <Image Name="QuestionImage" />
+        </Grid>
+        <Viewbox
+            Grid.Row="1"
+            Grid.RowSpan="1"
+            Grid.Column="1"
+            Grid.ColumnSpan="2">
+            <TextBlock
+                Name="QuestionText"
+                MaxWidth="750"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontFamily="/Font/#IBM Plex Mono"
+                FontSize="20"
+                Foreground="White"
+                Text="Testing lorem ipsum"
+                TextWrapping="Wrap" />
+        </Viewbox>
+
+        <Grid
+            Grid.Row="2"
+            Grid.Column="1"
+            Grid.ColumnSpan="1">
+            <Button Name="AnswerThreeBtn" />
+            <Viewbox
+                Grid.Row="1"
+                Height="50"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+                <TextBlock
+                    Name="AnswerThree"
+                    Margin="10,0,10,0"
+                    FontFamily="/Font/FreckleFace-Regular.ttf#Freckle Face"
+                    Foreground="White"
+                    TextWrapping="Wrap" />
+            </Viewbox>
+        </Grid>
+        <Grid
+            Grid.Row="2"
+            Grid.Column="2"
+            Grid.ColumnSpan="1">
+            <Button Name="AnswerTwoBtn" />
+            <Viewbox
+                Grid.Row="1"
+                Height="50"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+                <TextBlock
+                    Name="AnswerTwo"
+                    Margin="10,0,10,0"
+                    FontFamily="/Font/FreckleFace-Regular.ttf#Freckle Face"
+                    Foreground="White"
+                    TextWrapping="Wrap" />
+            </Viewbox>
+        </Grid>
+        <Grid
+            Grid.Row="3"
+            Grid.Column="1"
+            Grid.ColumnSpan="1">
+            <Button Name="AnswerOneBtn" />
+            <Viewbox
+                Grid.Row="1"
+                Height="50"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+                <TextBlock
+                    Name="AnswerOne"
+                    Margin="10,0,10,0"
+                    FontFamily="/Font/FreckleFace-Regular.ttf#Freckle Face"
+                    Foreground="White"
+                    TextWrapping="Wrap" />
+            </Viewbox>
+        </Grid>
+        <Grid
+            Grid.Row="3"
+            Grid.Column="2"
+            Grid.ColumnSpan="1">
+            <Button Name="AnswerFourBtn" />
+            <Viewbox
+                Grid.Row="1"
+                Height="50"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+                <TextBlock
+                    Name="AnswerFour"
+                    Margin="10,0,10,0"
+                    FontFamily="/Font/FreckleFace-Regular.ttf#Freckle Face"
+                    Foreground="White"
+                    TextWrapping="Wrap" />
+            </Viewbox>
+        </Grid>
+
+        <Grid
+            Grid.Row="0"
+            Grid.Column="0"
+            Grid.ColumnSpan="1">
+            <TextBlock
+                Name="Timer"
+                Grid.Row="2"
+                Grid.ColumnSpan="2"
+                FontFamily="/Font/#IBM Plex Mono"
+                FontSize="40"
+                Foreground="White" />
+        </Grid>
+    </Grid>
+</Window>

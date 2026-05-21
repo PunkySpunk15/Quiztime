@@ -1,0 +1,78 @@
+﻿<Window
+    x:Class="QuizTime.EndOfQuizWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:QuizTime"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="EndOfQuizWindow"
+    Width="800"
+    Height="450"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="1" Color="#FF061F26" />
+                        <GradientStop Offset="0.191" Color="#FF26BEE8" />
+                        <GradientStop Offset="0.565" Color="#FF0F4F61" />
+                        <GradientStop Offset="0.371" Color="#FF19829F" />
+                        <GradientStop Offset="0" Color="#FF92E7FF" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#FF2DD2FF" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Canvas Name="MainCanvas" Background="#FF190225">
+            <Border Canvas.Top="140" Width="800">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    FontFamily="/Font/#Freckle face"
+                    FontSize="50"
+                    Foreground="White"
+                    Text="End of quiz!"
+                    TextWrapping="Wrap" />
+            </Border>
+            <Button
+                Canvas.Left="200"
+                Canvas.Top="260"
+                Width="170"
+                Height="40"
+                BorderBrush="Black"
+                Click="PlayAgain"
+                FontFamily="/Font/#Freckle face"
+                FontSize="20"
+                Foreground="White">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="0.934" Color="Black" />
+                        <GradientStop Offset="0.191" Color="#FF303030" />
+                        <GradientStop Offset="0.565" Color="#FF1D1D1D" />
+                        <GradientStop Offset="0.371" Color="#FF232323" />
+                        <GradientStop Color="#FF565656" />
+                    </LinearGradientBrush>
+                </Button.Background>
+                <TextBlock
+                    FontFamily="/Font/#Freckle face"
+                    FontSize="20"
+                    Foreground="White"
+                    Text="Play again" />
+            </Button>
+            <Button
+                Canvas.Top="260"
+                Canvas.Right="200"
+                Width="170"
+                Height="40"
+                Click="BackToQuizList">
+                <TextBlock
+                    FontFamily="/Font/#Freckle face"
+                    FontSize="20"
+                    Foreground="White"
+                    Text="Back to quizzes" />
+            </Button>
+        </Canvas>
+    </Grid>
+</Window>

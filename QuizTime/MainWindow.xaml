@@ -1,0 +1,327 @@
+﻿<Window
+    x:Class="QuizTime.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:QuizTime"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="MainWindow"
+    Width="800"
+    Height="450"
+    Loaded="WindowLoaded"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="1" Color="#FF061F26" />
+                        <GradientStop Offset="0.191" Color="#FF26BEE8" />
+                        <GradientStop Offset="0.565" Color="#FF0F4F61" />
+                        <GradientStop Offset="0.371" Color="#FF19829F" />
+                        <GradientStop Offset="0" Color="#FF92E7FF" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#FF2DD2FF" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Canvas Name="MainCanvas" Background="#FF190225">
+            <Button
+                Name="QuizOne"
+                Canvas.Left="100"
+                Canvas.Top="50"
+                Width="200"
+                Height="70"
+                Click="QuizBoxClick"
+                Content="No quiz was found"
+                FontFamily="/Font/FreckleFace-Regular.ttf#Freckle Face"
+                FontSize="15"
+                Foreground="White" />
+            <Button
+                Name="QuizTwo"
+                Canvas.Left="350"
+                Canvas.Top="50"
+                Width="200"
+                Height="70"
+                Click="QuizBoxClick"
+                Content="No quiz was found"
+                FontFamily="/Font/FreckleFace-Regular.ttf#Freckle Face"
+                FontSize="15"
+                Foreground="White" />
+
+            <Button
+                Name="QuizThree"
+                Canvas.Left="100"
+                Canvas.Top="150"
+                Width="200"
+                Height="70"
+                Click="QuizBoxClick"
+                Content="No quiz was found"
+                FontFamily="/Font/FreckleFace-Regular.ttf#Freckle Face"
+                FontSize="15"
+                Foreground="White" />
+
+            <Button
+                Name="QuizFour"
+                Canvas.Left="350"
+                Canvas.Top="150"
+                Width="200"
+                Height="70"
+                Click="QuizBoxClick"
+                Content="No quiz was found"
+                FontFamily="/Font/FreckleFace-Regular.ttf#Freckle Face"
+                FontSize="15"
+                Foreground="White" />
+
+            <Button
+                Name="QuizFive"
+                Canvas.Left="100"
+                Canvas.Top="250"
+                Width="200"
+                Height="70"
+                Click="QuizBoxClick"
+                Content="No quiz was found"
+                FontFamily="/Font/FreckleFace-Regular.ttf#Freckle Face"
+                FontSize="15"
+                Foreground="White" />
+
+            <Button
+                Name="QuizSix"
+                Canvas.Left="350"
+                Canvas.Top="250"
+                Width="200"
+                Height="70"
+                Click="QuizBoxClick"
+                Content="No quiz was found"
+                FontFamily="/Font/FreckleFace-Regular.ttf#Freckle Face"
+                FontSize="15"
+                Foreground="White" />
+
+            <Button
+                Name="PreviousButton"
+                Canvas.Left="250"
+                Canvas.Bottom="40"
+                Width="50"
+                Height="40"
+                BorderBrush="Black"
+                Click="PreviousPage">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="0.934" Color="Black" />
+                        <GradientStop Offset="0.191" Color="#FF303030" />
+                        <GradientStop Offset="0.565" Color="#FF1D1D1D" />
+                        <GradientStop Offset="0.371" Color="#FF232323" />
+                        <GradientStop Color="#FF565656" />
+                    </LinearGradientBrush>
+                </Button.Background>
+                <Image
+                    Width="40"
+                    Height="30"
+                    Source="/Assets/arrowLeft.png" />
+            </Button>
+            <Border
+                Canvas.Left="300"
+                Canvas.Bottom="40"
+                Width="50"
+                Height="40">
+                <Label
+                    Name="CurrentPage"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Content="1"
+                    FontFamily="/Font/#Special Elite"
+                    FontSize="36"
+                    Foreground="White" />
+            </Border>
+            <Button
+                Name="NextButton"
+                Canvas.Left="350"
+                Canvas.Bottom="40"
+                Width="50"
+                Height="40"
+                BorderBrush="Black"
+                Click="NextPage">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="0.934" Color="Black" />
+                        <GradientStop Offset="0.191" Color="#FF303030" />
+                        <GradientStop Offset="0.565" Color="#FF1D1D1D" />
+                        <GradientStop Offset="0.371" Color="#FF232323" />
+                        <GradientStop Color="#FF565656" />
+                    </LinearGradientBrush>
+                </Button.Background>
+                <Image
+                    Width="40"
+                    Height="30"
+                    Source="/Assets/arrowRight.png" />
+            </Button>
+
+            <Border Canvas.Left="100" Height="50">
+                <Button
+                    Name="MakeQuizButton"
+                    Padding="5,0,5,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    BorderBrush="#FF9754E9"
+                    Click="MakeQuiz"
+                    Content="Make new quiz"
+                    FontFamily="/Font/#IBM Plex Mono"
+                    FontSize="15"
+                    Foreground="White">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                            <GradientStop Offset="1" Color="#FF1B0528" />
+                            <GradientStop Offset="0.191" Color="#FF9754E9" />
+                            <GradientStop Offset="0.565" Color="#FF54127C" />
+                            <GradientStop Offset="0.371" Color="#FF5F1C87" />
+                            <GradientStop Color="#FFDCC4FF" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+            </Border>
+            <Canvas
+                Canvas.Right="0"
+                Width="auto"
+                Height="431"
+                MinWidth="166">
+                <Rectangle
+                    Width="166"
+                    Height="431"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Fill="#3F55149B"
+                    Stroke="Black" />
+                <TextBlock
+                    Name="QuizName"
+                    Width="auto"
+                    Height="auto"
+                    Padding="10"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Background="#00000000"
+                    FontFamily="/Font/#Freckle Face"
+                    FontSize="20"
+                    Foreground="White"
+                    Text="Select a quiz"
+                    TextWrapping="Wrap" />
+                <TextBlock
+                    Name="QuizDescription"
+                    Canvas.Top="30"
+                    Width="166"
+                    Height="auto"
+                    Padding="10"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/Font/#IBM Plex Mono"
+                    FontSize="12"
+                    Foreground="White"
+                    Text="-"
+                    TextWrapping="Wrap" />
+                <TextBlock
+                    Canvas.Top="190"
+                    Width="166"
+                    Height="auto"
+                    Padding="10"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/Font/#Special Elite"
+                    FontSize="17"
+                    Foreground="White"
+                    Text="Questions:"
+                    TextWrapping="Wrap" />
+                <TextBlock
+                    Name="QuizQuestionAmount"
+                    Canvas.Top="210"
+                    Width="auto"
+                    Height="auto"
+                    Padding="10"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    FontFamily="/Font/#IBM Plex Mono"
+                    FontSize="17"
+                    Foreground="White"
+                    Text="-"
+                    TextWrapping="Wrap" />
+
+                <Border Canvas.Top="260" Width="166">
+                    <Border
+                        Width="100"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                        <Button
+                            Name="EditQuizButton"
+                            Width="45"
+                            Height="30"
+                            HorizontalAlignment="Left"
+                            Click="EditQuiz">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                    <GradientStop Offset="0.934" Color="Black" />
+                                    <GradientStop Offset="0.191" Color="#FF303030" />
+                                    <GradientStop Offset="0.565" Color="#FF1D1D1D" />
+                                    <GradientStop Offset="0.371" Color="#FF232323" />
+                                    <GradientStop Color="#FF565656" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <Image
+                                Width="30"
+                                Height="20"
+                                Source="/Assets/edit.png" />
+                        </Button>
+                    </Border>
+                </Border>
+
+                <Border Canvas.Top="300" Width="166">
+                    <Button
+                        Name="PlayQuizButton"
+                        Width="100"
+                        Height="30"
+                        HorizontalAlignment="Center"
+                        Click="PlayQuiz">
+                        <TextBlock
+                            Width="auto"
+                            Height="auto"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontFamily="/Font/#Freckle Face"
+                            FontSize="15"
+                            Foreground="White"
+                            Text="Play" />
+                    </Button>
+                </Border>
+
+                <Border Canvas.Top="340" Width="166">
+                    <Button
+                        Name="CheckQuizButton"
+                        Canvas.Left="35"
+                        Width="100"
+                        Height="30"
+                        BorderBrush="#FF9754E9"
+                        Click="CheckQuiz">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                <GradientStop Offset="1" Color="#FF1B0528" />
+                                <GradientStop Offset="0.191" Color="#FF9754E9" />
+                                <GradientStop Offset="0.565" Color="#FF54127C" />
+                                <GradientStop Offset="0.371" Color="#FF5F1C87" />
+                                <GradientStop Color="#FFDCC4FF" />
+                            </LinearGradientBrush>
+                        </Button.Background>
+                        <TextBlock
+                            Width="auto"
+                            Height="auto"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontFamily="/Font/#Freckle Face"
+                            FontSize="15"
+                            Foreground="White"
+                            Text="Check" />
+                    </Button>
+                </Border>
+            </Canvas>
+        </Canvas>
+    </Grid>
+</Window>

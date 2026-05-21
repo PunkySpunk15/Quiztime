@@ -1,0 +1,234 @@
+﻿<Window
+    x:Class="QuizTime.ActiveQuizOperatorWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:QuizTime"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="ActiveQuizOperatorWindow"
+    Width="800"
+    Height="450"
+    Loaded="WindowLoaded"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="1" Color="#FF061F26" />
+                        <GradientStop Offset="0.191" Color="#FF26BEE8" />
+                        <GradientStop Offset="0.565" Color="#FF0F4F61" />
+                        <GradientStop Offset="0.371" Color="#FF19829F" />
+                        <GradientStop Offset="0" Color="#FF92E7FF" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#FF2DD2FF" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Canvas Name="MainCanvas" Background="#FF190225">
+            <TextBlock
+                Name="Timer"
+                Canvas.Left="10"
+                Canvas.Top="10"
+                FontFamily="/Font/#IBM Plex Mono"
+                FontSize="40"
+                Foreground="White"
+                Text="30" />
+            <Button
+                Canvas.Top="10"
+                Canvas.Right="10"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                Click="QuitQuiz"
+                FontFamily="/Font/#IBM Plex Mono"
+                FontSize="20"
+                Foreground="White">
+                <TextBlock Text="Quit?" />
+            </Button>
+            <Canvas
+                Canvas.Left="100"
+                Width="auto"
+                Height="431"
+                MinWidth="600">
+                <Button
+                    Name="PlayTimerButton"
+                    Canvas.Left="0"
+                    Canvas.Top="20"
+                    Width="40"
+                    Height="40"
+                    BorderBrush="Black"
+                    Click="PlayTimer">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                            <GradientStop Offset="0.934" Color="Black" />
+                            <GradientStop Offset="0.191" Color="#FF303030" />
+                            <GradientStop Offset="0.565" Color="#FF1D1D1D" />
+                            <GradientStop Offset="0.371" Color="#FF232323" />
+                            <GradientStop Color="#FF565656" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                    <Image Width="20" Source="/Assets/play.png" />
+                </Button>
+                <Button
+                    Name="PauseTimerButton"
+                    Canvas.Left="50"
+                    Canvas.Top="20"
+                    Width="40"
+                    Height="40"
+                    BorderBrush="Black"
+                    Click="PauseTimer">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                            <GradientStop Offset="0.934" Color="Black" />
+                            <GradientStop Offset="0.191" Color="#FF303030" />
+                            <GradientStop Offset="0.565" Color="#FF1D1D1D" />
+                            <GradientStop Offset="0.371" Color="#FF232323" />
+                            <GradientStop Color="#FF565656" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                    <Image Width="20" Source="/Assets/pause.png" />
+                </Button>
+                <Button
+                    Name="ResetTimerButton"
+                    Canvas.Left="100"
+                    Canvas.Top="20"
+                    Width="40"
+                    Height="40"
+                    BorderBrush="Black"
+                    Click="ResetTimer">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                            <GradientStop Offset="0.934" Color="Black" />
+                            <GradientStop Offset="0.191" Color="#FF303030" />
+                            <GradientStop Offset="0.565" Color="#FF1D1D1D" />
+                            <GradientStop Offset="0.371" Color="#FF232323" />
+                            <GradientStop Color="#FF565656" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                    <Image Width="30" Source="/Assets/reset.png" />
+                </Button>
+                <Border
+                    Canvas.Top="80"
+                    Width="600"
+                    Height="50">
+                    <TextBlock
+                        Name="QuestionIndex"
+                        HorizontalAlignment="Right"
+                        FontFamily="/Font/#IBM Plex Mono"
+                        FontSize="30"
+                        Foreground="White"
+                        Text="1/12" />
+                </Border>
+                <ScrollViewer Canvas.Top="80" Height="60">
+                    <TextBlock
+                        Name="QuestionText"
+                        MaxWidth="550"
+                        FontFamily="/Font/#Special Elite"
+                        FontSize="30"
+                        Foreground="White"
+                        Text="Testing lorem ipsum"
+                        TextWrapping="Wrap" />
+                </ScrollViewer>
+                <TextBlock
+                    Name="AnswerOne"
+                    Canvas.Left="0"
+                    Canvas.Top="140"
+                    Width="auto"
+                    Height="auto"
+                    FontFamily="/Font/#IBM Plex Mono"
+                    FontSize="17"
+                    Foreground="White"
+                    Text="1. Testing lorem ipsum" />
+                <TextBlock
+                    Name="AnswerTwo"
+                    Canvas.Left="0"
+                    Canvas.Top="180"
+                    Width="auto"
+                    Height="auto"
+                    FontFamily="/Font/#IBM Plex Mono"
+                    FontSize="17"
+                    Foreground="White"
+                    Text="2. Testing lorem ipsum" />
+                <TextBlock
+                    Name="AnswerThree"
+                    Canvas.Left="0"
+                    Canvas.Top="220"
+                    Width="auto"
+                    Height="auto"
+                    FontFamily="/Font/#IBM Plex Mono"
+                    FontSize="17"
+                    Foreground="White"
+                    Text="3. Testing lorem ipsum" />
+                <TextBlock
+                    Name="AnswerFour"
+                    Canvas.Left="0"
+                    Canvas.Top="260"
+                    Width="auto"
+                    Height="auto"
+                    FontFamily="/Font/#IBM Plex Mono"
+                    FontSize="17"
+                    Foreground="White"
+                    Text="3. Testing lorem ipsum" />
+                <Button
+                    Name="PreviousButton"
+                    Canvas.Left="0"
+                    Canvas.Bottom="40"
+                    Width="auto"
+                    Height="40"
+                    BorderBrush="Black"
+                    Click="PreviousQuestion">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                            <GradientStop Offset="0.934" Color="Black" />
+                            <GradientStop Offset="0.191" Color="#FF303030" />
+                            <GradientStop Offset="0.565" Color="#FF1D1D1D" />
+                            <GradientStop Offset="0.371" Color="#FF232323" />
+                            <GradientStop Color="#FF565656" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                    <Image
+                        Name="PreviousImage"
+                        Width="40"
+                        Height="30"
+                        Source="/Assets/arrowLeft.png" />
+                </Button>
+                <Button
+                    Name="NextButton"
+                    Canvas.Left="70"
+                    Canvas.Bottom="40"
+                    Width="auto"
+                    Height="40"
+                    BorderBrush="Black"
+                    Click="NextQuestion">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                            <GradientStop Offset="0.934" Color="Black" />
+                            <GradientStop Offset="0.191" Color="#FF303030" />
+                            <GradientStop Offset="0.565" Color="#FF1D1D1D" />
+                            <GradientStop Offset="0.371" Color="#FF232323" />
+                            <GradientStop Color="#FF565656" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                    <Image
+                        Name="NextImage"
+                        Width="40"
+                        Height="30"
+                        Source="/Assets/arrowRight.png" />
+                </Button>
+                <Button
+                    Name="RevealAnswerButton"
+                    Canvas.Left="150"
+                    Canvas.Bottom="40"
+                    Width="170"
+                    Height="40"
+                    Click="RevealAnswer"
+                    Content="Reveal answer"
+                    FontFamily="/Font/#Freckle face"
+                    FontSize="20"
+                    Foreground="White" />
+            </Canvas>
+        </Canvas>
+    </Grid>
+</Window>

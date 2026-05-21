@@ -1,0 +1,123 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Font\Freckle_Face\**" />
+    <Compile Remove="Font\IBM_Plex_Mono\**" />
+    <Compile Remove="Font\Special_Elite\**" />
+    <EmbeddedResource Remove="Font\Freckle_Face\**" />
+    <EmbeddedResource Remove="Font\IBM_Plex_Mono\**" />
+    <EmbeddedResource Remove="Font\Special_Elite\**" />
+    <None Remove="Font\Freckle_Face\**" />
+    <None Remove="Font\IBM_Plex_Mono\**" />
+    <None Remove="Font\Special_Elite\**" />
+    <Page Remove="Font\Freckle_Face\**" />
+    <Page Remove="Font\IBM_Plex_Mono\**" />
+    <Page Remove="Font\Special_Elite\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\arrowLeft.png" />
+    <None Remove="Assets\arrowLeft.svg" />
+    <None Remove="Assets\arrowRight.png" />
+    <None Remove="Assets\arrowRight.svg" />
+    <None Remove="Assets\delete-image.png" />
+    <None Remove="Assets\download.png" />
+    <None Remove="Assets\download.svg" />
+    <None Remove="Assets\pause.png" />
+    <None Remove="Assets\play-pause.png" />
+    <None Remove="Assets\play.png" />
+    <None Remove="Assets\reset.png" />
+    <None Remove="Assets\upload-image.png" />
+    <None Remove="Font\FreckleFace-Regular.ttf" />
+    <None Remove="Font\IBMPlexMono-Regular.ttf" />
+    <None Remove="Font\SpecialElite-Regular.ttf" />
+    <None Remove="offline_quizzes.json" />
+    <None Remove="QuizImages\default.gif" />
+    <None Remove="QuizImages\delete.png" />
+    <None Remove="QuizImages\edit.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\arrowLeft.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\arrowRight.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\delete-image.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\download.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\pause.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\play-pause.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\play.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\reset.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\upload-image.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Font\FreckleFace-Regular.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Font\IBMPlexMono-Regular.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Font\SpecialElite-Regular.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\delete.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\edit.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="offline_quizzes.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="QuizImages\default.gif">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="9.3.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="RestSharp" Version="112.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="QuizImages\cat_hiss.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+    <None Update="QuizImages\cat_meoweth.jpeg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+    <None Update="QuizImages\cat_pupil.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+    <None Update="QuizImages\cat_tail_speaks.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+    <None Update="QuizImages\default.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

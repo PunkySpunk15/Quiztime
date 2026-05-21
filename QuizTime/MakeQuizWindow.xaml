@@ -1,0 +1,465 @@
+﻿<Window
+    x:Class="QuizTime.MakeQuizWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:QuizTime"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="MakeQuizWindow"
+    Width="800"
+    Height="450"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="1" Color="#FF061F26" />
+                        <GradientStop Offset="0.191" Color="#FF26BEE8" />
+                        <GradientStop Offset="0.565" Color="#FF0F4F61" />
+                        <GradientStop Offset="0.371" Color="#FF19829F" />
+                        <GradientStop Offset="0" Color="#FF92E7FF" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#FF2DD2FF" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Canvas Name="MainCanvas" Background="#FF190225">
+            <Button
+                Name="BackButton"
+                Canvas.Left="100"
+                Canvas.Top="30"
+                Width="50"
+                Height="40"
+                BorderBrush="Black"
+                Click="GoToPreviousWindow">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="0.934" Color="Black" />
+                        <GradientStop Offset="0.191" Color="#FF303030" />
+                        <GradientStop Offset="0.565" Color="#FF1D1D1D" />
+                        <GradientStop Offset="0.371" Color="#FF232323" />
+                        <GradientStop Color="#FF565656" />
+                    </LinearGradientBrush>
+                </Button.Background>
+                <Image
+                    Width="40"
+                    Height="30"
+                    Source="/Assets/arrowLeft.png" />
+            </Button>
+            <TextBlock
+                Canvas.Left="160"
+                Canvas.Top="30"
+                Width="auto"
+                Height="auto"
+                Padding="10"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="#00000000"
+                FontFamily="/Font/#Freckle Face"
+                FontSize="20"
+                Foreground="White"
+                Text="Name:"
+                TextWrapping="Wrap" />
+            <TextBox
+                Name="quizName"
+                Canvas.Left="230"
+                Canvas.Top="40"
+                Height="20"
+                MinWidth="100"
+                MaxWidth="165"
+                MaxHeight="20"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="White"
+                BorderBrush="Black"
+                FontFamily="/Font/#IBM Plex Mono"
+                FontSize="12"
+                Foreground="Black"
+                TextWrapping="Wrap" />
+            <TextBlock
+                Canvas.Left="160"
+                Canvas.Top="60"
+                Width="auto"
+                Height="auto"
+                Padding="10,10,0,0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="#00000000"
+                FontFamily="/Font/#Freckle Face"
+                FontSize="20"
+                Foreground="White"
+                Text="Description:"
+                TextWrapping="Wrap" />
+            <TextBox
+                Name="quizDescription"
+                Canvas.Left="170"
+                Canvas.Top="100"
+                Height="40"
+                MinWidth="150"
+                MaxWidth="165"
+                MaxHeight="40"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="White"
+                BorderBrush="Black"
+                FontFamily="/Font/#IBM Plex Mono"
+                FontSize="12"
+                Foreground="Black"
+                TextWrapping="Wrap" />
+            <TextBlock
+                Canvas.Top="30"
+                Canvas.Right="160"
+                Width="auto"
+                Height="auto"
+                Padding="10"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="#00000000"
+                FontFamily="/Font/#Freckle Face"
+                FontSize="20"
+                Foreground="White"
+                Text="Questions:"
+                TextWrapping="Wrap" />
+            <TextBlock
+                Canvas.Top="83"
+                Canvas.Right="270"
+                Width="auto"
+                Height="auto"
+                Background="#00000000"
+                FontFamily="/Font/#Special Elite"
+                FontSize="15"
+                Foreground="White"
+                Text="Question:"
+                TextWrapping="Wrap" />
+            <TextBox
+                Name="questionText"
+                Canvas.Top="80"
+                Canvas.Right="160"
+                Width="100"
+                MaxHeight="18"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="White"
+                BorderBrush="Black"
+                FontFamily="/Font/#IBM Plex Mono"
+                FontSize="12"
+                Foreground="Black"
+                TextWrapping="Wrap" />
+
+            <TextBlock
+                Canvas.Top="108"
+                Canvas.Right="160"
+                Width="220"
+                Height="auto"
+                Background="#00000000"
+                FontFamily="/Font/IBMPlexMono-Regular.ttf#IBM Plex Mono"
+                FontSize="10"
+                Foreground="White"
+                Text="To select which answer is correct, click the circle next to it."
+                TextWrapping="Wrap" />
+
+            <TextBlock
+                Canvas.Top="143"
+                Canvas.Right="270"
+                Width="auto"
+                Height="auto"
+                Background="#00000000"
+                FontFamily="/Font/#Special Elite"
+                Foreground="White"
+                Text="Answer option:"
+                TextWrapping="Wrap" />
+            <TextBox
+                Name="AnswerOptionOne"
+                Canvas.Top="140"
+                Canvas.Right="160"
+                Width="100"
+                MaxHeight="18"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="White"
+                BorderBrush="Black"
+                FontFamily="/Font/#IBM Plex Mono"
+                FontSize="12"
+                Foreground="Black"
+                TextWrapping="Wrap" />
+            <TextBlock
+                Canvas.Top="163"
+                Canvas.Right="270"
+                Width="auto"
+                Height="auto"
+                Background="#00000000"
+                FontFamily="/Font/#Special Elite"
+                Foreground="White"
+                Text="Answer option:"
+                TextWrapping="Wrap" />
+            <TextBox
+                Name="AnswerOptionTwo"
+                Canvas.Top="160"
+                Canvas.Right="160"
+                Width="100"
+                MaxHeight="18"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="White"
+                BorderBrush="Black"
+                FontFamily="/Font/#IBM Plex Mono"
+                FontSize="12"
+                Foreground="Black"
+                TextWrapping="Wrap" />
+            <TextBlock
+                Canvas.Top="183"
+                Canvas.Right="270"
+                Width="auto"
+                Height="auto"
+                Background="#00000000"
+                FontFamily="/Font/#Special Elite"
+                Foreground="White"
+                Text="Answer option:"
+                TextWrapping="Wrap" />
+            <TextBox
+                Name="AnswerOptionThree"
+                Canvas.Top="180"
+                Canvas.Right="160"
+                Width="100"
+                MaxHeight="18"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="White"
+                BorderBrush="Black"
+                FontFamily="/Font/#IBM Plex Mono"
+                FontSize="12"
+                Foreground="Black"
+                TextWrapping="Wrap" />
+            <TextBlock
+                Canvas.Top="203"
+                Canvas.Right="270"
+                Width="auto"
+                Height="auto"
+                Background="#00000000"
+                FontFamily="/Font/#Special Elite"
+                Foreground="White"
+                Text="Answer option:"
+                TextWrapping="Wrap" />
+            <TextBox
+                Name="AnswerOptionFour"
+                Canvas.Top="200"
+                Canvas.Right="160"
+                Width="100"
+                MaxHeight="18"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="White"
+                BorderBrush="Black"
+                FontFamily="/Font/#IBM Plex Mono"
+                FontSize="12"
+                Foreground="Black"
+                TextWrapping="Wrap" />
+            <Button
+                Name="AddQuestionButton"
+                Canvas.Top="240"
+                Canvas.Right="150"
+                Width="100"
+                Height="30"
+                Margin="0,0,10,0"
+                HorizontalAlignment="Right"
+                BorderBrush="#FF9754E9"
+                Click="AddQuestion"
+                Content="Add question"
+                FontFamily="/Font/#Freckle Face"
+                FontSize="15"
+                Foreground="White">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="1" Color="#FF1B0528" />
+                        <GradientStop Offset="0.191" Color="#FF9754E9" />
+                        <GradientStop Offset="0.565" Color="#FF54127C" />
+                        <GradientStop Offset="0.371" Color="#FF5F1C87" />
+                        <GradientStop Color="#FFDCC4FF" />
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
+            <Button
+                Name="AddImageButton"
+                Canvas.Top="240"
+                Canvas.Right="260"
+                Width="35"
+                Height="30"
+                Margin="0,0,10,0"
+                HorizontalAlignment="Right"
+                Click="AddImage"
+                FontFamily="/Font/#Freckle Face"
+                FontSize="15"
+                Foreground="White">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="0.934" Color="Black" />
+                        <GradientStop Offset="0.191" Color="#FF303030" />
+                        <GradientStop Offset="0.565" Color="#FF1D1D1D" />
+                        <GradientStop Offset="0.371" Color="#FF232323" />
+                        <GradientStop Color="#FF565656" />
+                    </LinearGradientBrush>
+                </Button.Background>
+                <Image
+                    Width="30"
+                    Height="20"
+                    Source="/Assets/upload-image.png" />
+            </Button>
+            <TextBlock
+                Name="ImagePathText"
+                Canvas.Left="460"
+                Canvas.Top="225"
+                Width="auto"
+                Background="#00000000"
+                FontFamily="/Font/#Special Elite"
+                FontSize="10"
+                Foreground="White"
+                Text="Image: " />
+            <Button
+                Name="DeleteImageButton"
+                Canvas.Top="240"
+                Canvas.Right="300"
+                Width="30"
+                Height="30"
+                Margin="0,0,10,0"
+                HorizontalAlignment="Right"
+                BorderBrush="#FFFF2D2D"
+                Click="DeleteImage"
+                FontFamily="/Font/#Freckle Face"
+                FontSize="15"
+                Foreground="White"
+                Visibility="Hidden">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="0.934" Color="Black" />
+                        <GradientStop Offset="0.191" Color="#FF303030" />
+                        <GradientStop Offset="0.565" Color="#FF1D1D1D" />
+                        <GradientStop Offset="0.371" Color="#FF232323" />
+                        <GradientStop Color="#FF565656" />
+                    </LinearGradientBrush>
+                </Button.Background>
+                <Image
+                    Width="30"
+                    Height="20"
+                    Source="/Assets/delete-image.png" />
+            </Button>
+            <Border
+                Canvas.Left="160"
+                Canvas.Top="330"
+                Width="500">
+                <Button
+                    Name="SaveQuizButton"
+                    Width="100"
+                    Height="30"
+                    Margin="0,0,10,0"
+                    HorizontalAlignment="Right"
+                    Click="SaveQuiz"
+                    Content="Save quiz"
+                    FontFamily="/Font/#Freckle Face"
+                    FontSize="15"
+                    Foreground="White" />
+            </Border>
+
+            <TextBlock
+                Canvas.Left="170"
+                Canvas.Top="150"
+                Width="auto"
+                Height="auto"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontFamily="/Font/#Freckle Face"
+                FontSize="15"
+                Foreground="White"
+                Text="Saved questions:" />
+            <DataGrid
+                Name="QuestionsDataGrid"
+                Canvas.Left="170"
+                Canvas.Top="180"
+                Width="225"
+                Height="148"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                AutoGenerateColumns="False"
+                CanUserAddRows="False"
+                CanUserResizeColumns="True"
+                CanUserSortColumns="True"
+                FontFamily="/Font/#IBM Plex Mono"
+                HorizontalScrollBarVisibility="Visible"
+                IsReadOnly="True"
+                ItemsSource="{Binding}"
+                VerticalScrollBarVisibility="Visible">
+                <DataGrid.Columns>
+                    <DataGridTextColumn
+                        Binding="{Binding question_text}"
+                        FontSize="12"
+                        Header="Question" />
+                    <DataGridTextColumn
+                        Binding="{Binding image_path}"
+                        FontSize="12"
+                        Header="Image" />
+                    <DataGridTemplateColumn Header="Action">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button
+                                    Width="40"
+                                    Height="30"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="0"
+                                    Click="EditQuestion">
+                                    <Image Source="/Assets/edit.png" />
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Action">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button
+                                    Width="40"
+                                    Height="30"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="0"
+                                    Click="DeleteQuestion">
+                                    <Image Source="/Assets/delete.png" />
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+            <Rectangle
+                Canvas.Left="160"
+                Canvas.Top="30"
+                Width="500"
+                Height="350"
+                Panel.ZIndex="-1"
+                Fill="#3F55149B"
+                Stroke="Black" />
+            <RadioButton
+                Name="CorrectOptionOne"
+                Canvas.Top="143"
+                Canvas.Right="145"
+                Click="SelectCorrectOption" />
+            <RadioButton
+                Name="CorrectOptionTwo"
+                Canvas.Top="163"
+                Canvas.Right="145"
+                Click="SelectCorrectOption" />
+            <RadioButton
+                Name="CorrectOptionThree"
+                Canvas.Top="183"
+                Canvas.Right="145"
+                Click="SelectCorrectOption" />
+            <RadioButton
+                Name="CorrectOptionFour"
+                Canvas.Top="203"
+                Canvas.Right="145"
+                Click="SelectCorrectOption" />
+        </Canvas>
+    </Grid>
+</Window>
